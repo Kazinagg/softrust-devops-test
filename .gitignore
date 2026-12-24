@@ -1,0 +1,14 @@
+app/bin/
+app/obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+kubeconfig
+*.kubeconfig
+*.pem
+*.key
+.pixel-kit-cache.json
+.readme-kit-cache.json

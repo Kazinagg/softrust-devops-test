@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "softrust.fullname" . }}
+  labels:
+    {{- include "softrust.labels" . | nindent 4 }}
+data:
+  GREETING_MESSAGE: {{ .Values.config.greetingMessage | quote }}
+  ASPNETCORE_ENVIRONMENT: {{ .Values.config.environment | quote }}

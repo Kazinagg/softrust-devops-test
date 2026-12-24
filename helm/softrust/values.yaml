@@ -1,0 +1,31 @@
+replicaCount: 2
+
+image:
+  repository: kazinagg/softrust
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+containerPort: 8080
+
+config:
+  greetingMessage: "Hello World!"
+  environment: "Production"
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: traefik
+  host: hello.10.97.0.78.nip.io
+  path: /
+  pathType: Prefix
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
