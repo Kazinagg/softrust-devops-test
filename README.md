@@ -19,13 +19,13 @@
 <tr>
 <td width="2000">
 
-Развёрнут сервис на **ASP.NET Core MVC (.NET 8)** в Kubernetes-кластере под управлением **Rancher**.
+Развёрнут сервис на ASP.NET Core MVC (.NET 8) в Kubernetes-кластере под управлением Rancher.
 
-- **Инфраструктура:** 2 VM (Ubuntu 24.04 LTS, Docker 29.10) — `rancher-server` (`10.97.0.123`) и `k8s-node` (`10.97.0.78`).
-- **Кластер:** single-node RKE2 (`v1.37.3+rke2r1`, роли `control-plane, etcd, worker`), подключённый через Rancher Agent, с Ingress-контроллером Traefik.
-- **Приложение:** GET-эндпоинты `/` и `/hello` возвращают строку из переменной окружения `GREETING_MESSAGE` (по умолчанию `"Hello World!"`), `/health` используется для liveness/readiness проб.
-- **Контейнер:** multi-stage `Dockerfile` (`sdk:8.0` -> `aspnet:8.0`), non-root `USER app`, порт `8080`, образ `kazinagg/softrust:1.0.0`.
-- **Helm-чарт:** шаблонизированные `ConfigMap`, `Deployment`, `Service`, `Ingress` с `checksum/config` для автоматического перезапуска подов при изменении конфигурации.
+Для стенда подняты две виртуальные машины на Ubuntu 24.04 LTS с Docker 29.10: `rancher-server` (`10.97.0.123`) с контейнером Rancher и `k8s-node` (`10.97.0.78`), подключённая через Rancher Agent. Внутри `k8s-node` работает single-node кластер RKE2 `v1.37.3+rke2r1` с ролями `control-plane, etcd, worker` и встроенным Ingress-контроллером Traefik.
+
+Приложение отдаёт строку из переменной окружения `GREETING_MESSAGE` (по умолчанию `"Hello World!"`) по GET-запросам `/` и `/hello`, а `/health` используется для liveness и readiness проб. Образ `kazinagg/softrust:1.0.0` собран через multi-stage `Dockerfile` (`sdk:8.0` -> `aspnet:8.0`), работает от non-root пользователя `app` на порту `8080`.
+
+Helm-чарт `./helm/softrust` описывает `ConfigMap`, `Deployment`, `Service` и `Ingress`. В `Deployment` добавлена аннотация `checksum/config`, чтобы поды автоматически перезапускались при изменении `ConfigMap`.
 
 ```text
 .
@@ -37,6 +37,11 @@
 │   ├── Dockerfile
 │   ├── HelloApp.csproj
 │   └── Program.cs
+├── docs/
+│   └── screenshots/
+│       ├── browser-hello.png
+│       ├── helm-deploy.png
+│       └── rancher-cluster.jpg
 ├── helm/
 │   └── softrust/
 │       ├── Chart.yaml
@@ -77,7 +82,7 @@ docker push kazinagg/softrust:1.0.0
 ```bash
 helm lint ./helm/softrust
 helm template softrust ./helm/softrust
-helm install softrust ./helm/softrust --namespace hello --create-namespace
+helm install softrust ./helm/softrust -n hello --create-namespace
 ```
 
 <div><a href="#top"><img src="assets/win-deploy-bot.svg" width="100%" /></a></div>
@@ -126,6 +131,18 @@ helm list -n hello
 kubectl get pods,svc,cm,ingress -n hello
 curl -i http://hello.10.97.0.78.nip.io/
 ```
+
+### Кластер в Rancher
+
+<img src="docs/screenshots/rancher-cluster.jpg" width="100%" alt="Rancher Cluster Dashboard" />
+
+### Установка Helm-чарта и ресурсы в кластере
+
+<img src="docs/screenshots/helm-deploy.png" width="100%" alt="Helm install and kubectl output" />
+
+### Ответ сервиса в браузере
+
+<img src="docs/screenshots/browser-hello.png" width="100%" alt="Browser Hello World" />
 
 <div><a href="#top"><img src="assets/win-verify-bot.svg" width="100%" /></a></div>
 
