@@ -160,17 +160,17 @@ curl -i http://hello.10.97.0.78.nip.io/
 
 <img src="docs/screenshots/helm-deploy.png" width="100%" alt="Helm install and kubectl output" />
 
-### Ответ сервиса в браузере
-
-| `GET /` | `GET /hello` | `GET /health` |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/browser-hello.png" alt="GET / Hello World" /> | <img src="docs/screenshots/browser-hello-route.png" alt="GET /hello Hello World" /> | <img src="docs/screenshots/browser-health.png" alt="GET /health Healthy" /> |
-
 <div><a href="#top"><img src="assets/win-verify-bot.svg" width="100%" /></a></div>
 
 </td>
 </tr>
 </table>
+
+### Ответ сервиса в браузере
+
+| `GET /` | `GET /hello` | `GET /health` |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/browser-hello.png" alt="GET / Hello World" /> | <img src="docs/screenshots/browser-hello-route.png" alt="GET /hello Hello World" /> | <img src="docs/screenshots/browser-health.png" alt="GET /health Healthy" /> |
 
 <br/>
 
