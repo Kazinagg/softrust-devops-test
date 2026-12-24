@@ -14,12 +14,9 @@
 
 </div>
 
-<table width="100%">
-<tr>
-<td width="100%" align="center">
 <img src="assets/win-arch-top.svg" width="100%" />
-</td>
-</tr>
+
+<table width="100%">
 <tr>
 <td width="2000">
 
@@ -58,19 +55,13 @@
 
 </td>
 </tr>
-<tr>
-<td width="100%" align="center">
-<img src="assets/win-arch-bot.svg" width="100%" />
-</td>
-</tr>
 </table>
 
-<table width="100%">
-<tr>
-<td width="100%" align="center">
+<img src="assets/win-arch-bot.svg" width="100%" />
+
 <img src="assets/win-deploy-top.svg" width="100%" />
-</td>
-</tr>
+
+<table width="100%">
 <tr>
 <td width="2000">
 
@@ -93,19 +84,13 @@ helm install softrust ./helm/softrust --namespace hello --create-namespace
 
 </td>
 </tr>
-<tr>
-<td width="100%" align="center">
-<img src="assets/win-deploy-bot.svg" width="100%" />
-</td>
-</tr>
 </table>
 
-<table width="100%">
-<tr>
-<td width="100%" align="center">
+<img src="assets/win-deploy-bot.svg" width="100%" />
+
 <img src="assets/win-values-top.svg" width="100%" />
-</td>
-</tr>
+
+<table width="100%">
 <tr>
 <td width="2000">
 
@@ -123,19 +108,13 @@ helm install softrust ./helm/softrust --namespace hello --create-namespace
 
 </td>
 </tr>
-<tr>
-<td width="100%" align="center">
-<img src="assets/win-values-bot.svg" width="100%" />
-</td>
-</tr>
 </table>
 
-<table width="100%">
-<tr>
-<td width="100%" align="center">
+<img src="assets/win-values-bot.svg" width="100%" />
+
 <img src="assets/win-verify-top.svg" width="100%" />
-</td>
-</tr>
+
+<table width="100%">
 <tr>
 <td width="2000">
 
@@ -154,12 +133,9 @@ curl -i http://hello.10.97.0.78.nip.io/
 
 </td>
 </tr>
-<tr>
-<td width="100%" align="center">
-<img src="assets/win-verify-bot.svg" width="100%" />
-</td>
-</tr>
 </table>
+
+<img src="assets/win-verify-bot.svg" width="100%" />
 
 <br/>
 
