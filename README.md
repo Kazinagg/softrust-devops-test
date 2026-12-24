@@ -39,6 +39,8 @@ Helm-чарт `./helm/softrust` описывает `ConfigMap`, `Deployment`, `S
 │   └── Program.cs
 ├── docs/
 │   └── screenshots/
+│       ├── browser-health.png
+│       ├── browser-hello-route.png
 │       ├── browser-hello.png
 │       ├── helm-deploy.png
 │       └── rancher-cluster.jpg
@@ -62,6 +64,12 @@ Helm-чарт `./helm/softrust` описывает `ConfigMap`, `Deployment`, `S
 </td>
 </tr>
 </table>
+
+<br/>
+
+<img src="assets/divider.svg" width="100%" alt="Divider slate-dark" />
+
+<br/>
 
 <div><img src="assets/win-deploy-top.svg" align="left" width="100%" /></div>
 <table width="100%">
@@ -91,6 +99,12 @@ helm install softrust ./helm/softrust -n hello --create-namespace
 </tr>
 </table>
 
+<br/>
+
+<img src="assets/divider.svg" width="100%" alt="Divider slate-dark" />
+
+<br/>
+
 <div><img src="assets/win-values-top.svg" align="left" width="100%" /></div>
 <table width="100%">
 <tr>
@@ -113,6 +127,12 @@ helm install softrust ./helm/softrust -n hello --create-namespace
 </td>
 </tr>
 </table>
+
+<br/>
+
+<img src="assets/divider.svg" width="100%" alt="Divider slate-dark" />
+
+<br/>
 
 <div><img src="assets/win-verify-top.svg" align="left" width="100%" /></div>
 <table width="100%">
@@ -142,7 +162,9 @@ curl -i http://hello.10.97.0.78.nip.io/
 
 ### Ответ сервиса в браузере
 
-<img src="docs/screenshots/browser-hello.png" width="100%" alt="Browser Hello World" />
+| `GET /` | `GET /hello` | `GET /health` |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/browser-hello.png" alt="GET / Hello World" /> | <img src="docs/screenshots/browser-hello-route.png" alt="GET /hello Hello World" /> | <img src="docs/screenshots/browser-health.png" alt="GET /health Healthy" /> |
 
 <div><a href="#top"><img src="assets/win-verify-bot.svg" width="100%" /></a></div>
 
