@@ -14,8 +14,7 @@
 
 </div>
 
-<img src="assets/win-arch-top.svg" width="100%" />
-
+<div><img src="assets/win-arch-top.svg" align="left" width="100%" /></div>
 <table width="100%">
 <tr>
 <td width="2000">
@@ -53,14 +52,13 @@
 └── README.md
 ```
 
+<div><a href="#top"><img src="assets/win-arch-bot.svg" width="100%" /></a></div>
+
 </td>
 </tr>
 </table>
 
-<img src="assets/win-arch-bot.svg" width="100%" />
-
-<img src="assets/win-deploy-top.svg" width="100%" />
-
+<div><img src="assets/win-deploy-top.svg" align="left" width="100%" /></div>
 <table width="100%">
 <tr>
 <td width="2000">
@@ -82,14 +80,13 @@ helm template softrust ./helm/softrust
 helm install softrust ./helm/softrust --namespace hello --create-namespace
 ```
 
+<div><a href="#top"><img src="assets/win-deploy-bot.svg" width="100%" /></a></div>
+
 </td>
 </tr>
 </table>
 
-<img src="assets/win-deploy-bot.svg" width="100%" />
-
-<img src="assets/win-values-top.svg" width="100%" />
-
+<div><img src="assets/win-values-top.svg" align="left" width="100%" /></div>
 <table width="100%">
 <tr>
 <td width="2000">
@@ -106,14 +103,13 @@ helm install softrust ./helm/softrust --namespace hello --create-namespace
 | `ingress.className` | `traefik` | Ingress-контроллер кластера RKE2 |
 | `ingress.host` | `hello.10.97.0.78.nip.io` | Хост маршрутизации |
 
+<div><a href="#top"><img src="assets/win-values-bot.svg" width="100%" /></a></div>
+
 </td>
 </tr>
 </table>
 
-<img src="assets/win-values-bot.svg" width="100%" />
-
-<img src="assets/win-verify-top.svg" width="100%" />
-
+<div><img src="assets/win-verify-top.svg" align="left" width="100%" /></div>
 <table width="100%">
 <tr>
 <td width="2000">
@@ -131,11 +127,11 @@ kubectl get pods,svc,cm,ingress -n hello
 curl -i http://hello.10.97.0.78.nip.io/
 ```
 
+<div><a href="#top"><img src="assets/win-verify-bot.svg" width="100%" /></a></div>
+
 </td>
 </tr>
 </table>
-
-<img src="assets/win-verify-bot.svg" width="100%" />
 
 <br/>
 
