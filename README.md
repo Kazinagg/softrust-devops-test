@@ -6,6 +6,22 @@
 
 <br/>
 
+<div align="center">
+<a href="#architecture"><img src="assets/navbar-slate-dark-1.svg" alt="Architecture" /></a>
+&nbsp;
+<a href="#deploy"><img src="assets/navbar-slate-dark-2.svg" alt="Deploy" /></a>
+&nbsp;
+<a href="#values"><img src="assets/navbar-slate-dark-3.svg" alt="Values" /></a>
+&nbsp;
+<a href="#verification"><img src="assets/navbar-slate-dark-4.svg" alt="Verification" /></a>
+</div>
+
+<br/>
+
+<img src="assets/badges.svg" width="100%" alt="Badges" />
+
+<br/>
+
 <img src="assets/techstack.svg" width="100%" alt="Tech Stack" />
 
 <br/>
@@ -13,6 +29,8 @@
 <img src="assets/divider.svg" width="100%" alt="Divider slate-dark" />
 
 </div>
+
+<div id="architecture"></div>
 
 <div><img src="assets/win-arch-top.svg" align="left" width="100%" /></div>
 <table width="100%">
@@ -27,37 +45,13 @@
 
 Helm-чарт `./helm/softrust` описывает `ConfigMap`, `Deployment`, `Service` и `Ingress`. В `Deployment` добавлена аннотация `checksum/config`, чтобы поды автоматически перезапускались при изменении `ConfigMap`.
 
-```text
-.
-├── app/
-│   ├── Controllers/
-│   │   └── HomeController.cs
-│   ├── .dockerignore
-│   ├── appsettings.json
-│   ├── Dockerfile
-│   ├── HelloApp.csproj
-│   └── Program.cs
-├── docs/
-│   └── screenshots/
-│       ├── browser-health.png
-│       ├── browser-hello-route.png
-│       ├── browser-hello.png
-│       ├── helm-deploy.png
-│       └── rancher-cluster.jpg
-├── helm/
-│   └── softrust/
-│       ├── Chart.yaml
-│       ├── values.yaml
-│       └── templates/
-│           ├── _helpers.tpl
-│           ├── configmap.yaml
-│           ├── deployment.yaml
-│           ├── ingress.yaml
-│           └── service.yaml
-├── assets/
-├── .gitignore
-└── README.md
-```
+<br/>
+
+<img src="assets/flow-pipeline.svg" width="100%" alt="REQUEST FLOW" />
+
+<br/>
+
+<img src="assets/filetree.svg" width="100%" alt="PROJECT STRUCTURE" />
 
 <div><a href="#top"><img src="assets/win-arch-bot.svg" width="100%" /></a></div>
 
@@ -71,10 +65,14 @@ Helm-чарт `./helm/softrust` описывает `ConfigMap`, `Deployment`, `S
 
 <br/>
 
+<div id="deploy"></div>
+
 <div><img src="assets/win-deploy-top.svg" align="left" width="100%" /></div>
 <table width="100%">
 <tr>
 <td width="2000">
+
+<img src="assets/steps-deploy.svg" width="100%" alt="QUICK START" />
 
 ### Сборка и публикация Docker-образа
 
@@ -105,6 +103,8 @@ helm install softrust ./helm/softrust -n hello --create-namespace
 
 <br/>
 
+<div id="values"></div>
+
 <div><img src="assets/win-values-top.svg" align="left" width="100%" /></div>
 <table width="100%">
 <tr>
@@ -133,6 +133,8 @@ helm install softrust ./helm/softrust -n hello --create-namespace
 <img src="assets/divider.svg" width="100%" alt="Divider slate-dark" />
 
 <br/>
+
+<div id="verification"></div>
 
 <div><img src="assets/win-verify-top.svg" align="left" width="100%" /></div>
 <table width="100%">
